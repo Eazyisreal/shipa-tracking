@@ -1,0 +1,37 @@
+{
+  "name": "shipa-tracking",
+  "private": true,
+  "type": "module",
+  "description": "Latest status per shipment from messy driver scan events (Shipa screening task B1).",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d --wait",
+    "api": "node --watch src/index.ts",
+    "web": "vite",
+    "test": "node --test --test-concurrency=1 test/unit/*.test.ts test/integration/*.test.ts",
+    "test:unit": "node --test test/unit/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "pg": "8.13.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "sequelize": "6.37.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.0",
+    "@types/node": "22.10.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.4.1",
+    "typescript": "5.8.3",
+    "vite": "6.4.6"
+  },
+  "overrides": {
+    "uuid": "11.1.1"
+  }
+}
